@@ -1,14 +1,23 @@
-import { Link, Outlet } from 'react-router-dom'
+import { Link, Outlet, useNavigate } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
 
 export default function AppLayout() {
+  const { role, logout } = useAuth()
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logout()
+    navigate('/login')
+  }
+
   return (
     <>
       <header className="nav">
         <strong>Speech Therapy Companion</strong>
         <nav>
-          <Link to="/patient">Patient</Link>
-          <Link to="/therapist">Therapist</Link>
-          <Link to="/login">Login</Link>
+          {role && <Link to={`/${role}`}>My dashboard</Link>}
+          <span>Signed in as {role}</span>
+          <button onClick={handleLogout}>Log out</button>
         </nav>
       </header>
       <main className="page">

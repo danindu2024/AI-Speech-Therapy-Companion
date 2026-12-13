@@ -4,6 +4,7 @@ import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import PatientDashboard from './pages/PatientDashboard'
 import TherapistDashboard from './pages/TherapistDashboard'
+import { RequireRole } from './auth/RequireRole'
 
 function App() {
   return (
@@ -13,8 +14,19 @@ function App() {
 
       {/* These routes render inside AppLayout's <Outlet /> */}
       <Route element={<AppLayout />}>
-        <Route path="/patient" element={<PatientDashboard />} />
-        <Route path="/therapist" element={<TherapistDashboard />} />
+      
+        <Route path="/patient" element={
+          <RequireRole role="patient">
+            <PatientDashboard />
+          </RequireRole>
+        }/>
+
+        <Route path="/therapist" element={
+          <RequireRole role="therapist">
+            <TherapistDashboard /> 
+          </RequireRole>
+        }/>
+
       </Route>
 
       <Route path="*" element={<NotFound />} />
