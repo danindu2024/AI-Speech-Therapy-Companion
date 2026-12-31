@@ -76,6 +76,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+# The rule above is for Python builds. Keep the frontend source folder.
+!frontend/src/lib/
 lib64/
 parts/
 sdist/
