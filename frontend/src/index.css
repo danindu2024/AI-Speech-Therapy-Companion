@@ -43,6 +43,10 @@ body {
   margin-bottom: 0.75rem;
 }
 
+.card-actions {
+  margin-top: 0.75rem;
+}
+
 .card--archived {
   opacity: 0.55;
 }
