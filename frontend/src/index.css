@@ -55,3 +55,46 @@ body {
   margin-right: 0.4rem;
   font-size: 0.8rem;
 }
+
+.form h2 {
+  margin-top: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 1rem;
+}
+
+.field input,
+.field textarea,
+.field select {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: #b00020;
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.hint {
+  color: #555;
+}
+
+.error {
+  color: #b00020;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
