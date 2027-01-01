@@ -10,6 +10,9 @@ export type Exercise = {
   archived: boolean // SRS FR-EXL-2: archive, never hard-delete
 }
 
+// What the exercise form edits: everything except the fields the app sets itself.
+export type ExerciseDraft = Omit<Exercise, 'id' | 'archived'>
+
 export type Assignment = {
   id: string
   exerciseId: string
